@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Check - Verify you are human</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .captcha-container {
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .tile {
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.1s;
+            border: 2px solid transparent;
+        }
+
+        .tile:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        #video-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive iframe container */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Fake CAPTCHA Box -->
+    <div id="captcha-box" class="captcha-container bg-white p-2 border border-gray-300">
+        <div class="bg-[#4a90e2] text-white p-6 mb-2">
+            <p class="text-sm font-light opacity-90">Select all squares with</p>
+            <h1 class="text-2xl font-bold leading-tight">Traffic Lights</h1>
+            <p class="text-sm font-light opacity-90">If there are none, click skip.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1 mb-2">
+            <!-- Mock tiles using generic placeholder images -->
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=1')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=2')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=3')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=4')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=5')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=6')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=7')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=8')"></div>
+            <div class="tile bg-gray-200" onclick="triggerRickroll()" style="background-image: url('https://picsum.photos/200/200?random=9')"></div>
+        </div>
+
+        <div class="flex items-center justify-between p-2 border-t border-gray-100 mt-2">
+            <div class="flex space-x-4 opacity-60 ml-2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <button onclick="triggerRickroll()" class="bg-[#4a90e2] text-white px-6 py-2 rounded font-medium text-sm hover:bg-blue-600 transition-colors uppercase tracking-wider">
+                Verify
+            </button>
+        </div>
+    </div>
+
+    <!-- The Rickroll Embed (Initially Hidden) -->
+    <div id="video-overlay">
+        <div class="video-wrapper">
+            <iframe 
+                id="rick-video"
+                src="" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        function triggerRickroll() {
+            const overlay = document.getElementById('video-overlay');
+            const iframe = document.getElementById('rick-video');
+            
+            // Set the source with autoplay enabled
+            // Note: Modern browsers usually require user interaction to allow autoplay with sound.
+            // Since the user clicks a tile, it counts as interaction!
+            iframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=0";
+            
+            overlay.style.display = 'flex';
+
+            // Optional: Fullscreen request
+            if (overlay.requestFullscreen) {
+                overlay.requestFullscreen();
+            } else if (overlay.webkitRequestFullscreen) { /* Safari */
+                overlay.webkitRequestFullscreen();
+            } else if (overlay.msRequestFullscreen) { /* IE11 */
+                overlay.msRequestFullscreen();
+            }
+        }
+
+        // Prevent accidental escapes
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                // You could choose to hide it, but for a prank, we'll keep it there
+                // document.getElementById('video-overlay').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
